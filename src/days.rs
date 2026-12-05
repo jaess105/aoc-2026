@@ -1,1 +1,8 @@
+macro_rules! dict {
+    ($($k:tt : $v:expr),* $(,)?) => {
+        ::std::collections::HashMap::from([$(($k, $v)),*])
+    };
+}
+
 pub(crate) mod day01;
+pub(crate) mod day02;
