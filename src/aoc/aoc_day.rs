@@ -24,14 +24,6 @@ impl AocDayData {
             solve_b_fn: None,
         }
     }
-    pub const fn solve_a(day: u8, file: String, solve_a_fn: fn(&str) -> i64) -> Self {
-        Self {
-            day,
-            file,
-            solve_a_fn: Some(solve_a_fn),
-            solve_b_fn: None,
-        }
-    }
 
     pub const fn new(
         day: u8,
@@ -55,6 +47,16 @@ impl AocDayData {
         if let Some(res) = self.solve_a(&content) {
             println!("Result of Day {day_number} part a is {res}");
         }
+
+        if let Some(res) = self.solve_b(&content) {
+            println!("Result of Day {day_number} part b is {res}");
+        }
+    }
+
+    pub fn run_b(&self) {
+        let day_number = self.get_day_number();
+        let day_file = self.get_file_path();
+        let content = fs::read_to_string(&day_file).expect("Could not find input file!");
 
         if let Some(res) = self.solve_b(&content) {
             println!("Result of Day {day_number} part b is {res}");
